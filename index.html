@@ -2,95 +2,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pencil Manufacturing Project | SRH</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f3f6fa;
-      color: #243247;
-      line-height: 1.7;
-    }
-    header {
-      background: #163454;
-      color: white;
-      text-align: center;
-      padding: 45px 20px;
-    }
-    main {
-      max-width: 900px;
-      margin: 30px auto;
-      padding: 0 20px;
-    }
-    section {
-      background: white;
-      padding: 25px;
-      margin-bottom: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px #00000012;
-    }
-    h2 { color: #163454; }
-    a { color: #1264a3; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #657185;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Pencil Manufacturing | SRH Project</title>
+<style>
+:root {
+  --bg: #0b1424;
+  --surface: #14253a;
+  --accent: #5ce1b6;
+  --text: #f5f8fc;
+  --muted: #b8c6d8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 24px;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+}
+.logo { font-weight: 800; letter-spacing: 2px; }
+.logo span, .accent { color: var(--accent); }
+nav a, .button {
+  color: var(--text);
+  text-decoration: none;
+}
+nav a:hover { color: var(--accent); }
+.hero {
+  padding: 85px 0;
+  background: radial-gradient(
+    ellipse at top right, #1d4560, transparent 65%
+  );
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.12;
+  margin: 15px 0;
+  max-width: 800px;
+}
+h2 { font-size: 27px; margin-top: 0; }
+.hero p { max-width: 680px; color: var(--muted); }
+.button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 22px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #0b1424;
+  font-weight: 700;
+}
+.button:hover { background: #8df2d1; }
+section { margin: 38px 0; }
+.card {
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid #2a4057;
+  border-radius: 16px;
+}
+.card p { color: var(--muted); }
+.metrics, .stages {
+  display: grid;
+  gap: 12px;
+}
+.metrics { grid-template-columns: repeat(3, 1fr); }
+.metric {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.metric strong {
+  display: block;
+  font-size: 35px;
+  color: var(--accent);
+}
+.metric span { color: var(--muted); font-size: 13px; }
+.stages { grid-template-columns: repeat(4, 1fr); }
+.stage {
+  background: #223750;
+  border-radius: 10px;
+  padding: 18px;
+  font-size: 14px;
+}
+.stage strong { display: block; color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+  background: #223750;
+  padding: 7px 14px;
+  border-radius: 30px;
+  color: var(--accent);
+  font-size: 13px;
+}
+.screenshots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.screenshots img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #40556c;
+}
+.screenshots figure { margin: 0; }
+.screenshots figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer {
+  padding: 35px 0;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid #2a4057;
+}
+@media (max-width: 650px) {
+  .metrics, .stages, .screenshots {
+    grid-template-columns: 1fr;
+  }
+  .hero { padding: 45px 0; }
+}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Automated Pencil Manufacturing System</h1>
-    <p>SRH Advanced Programming Project</p>
-  </header>
 
-  <main>
-    <section>
-      <h2>Project Overview</h2>
-      <p>
-        This project simulates an automated pencil manufacturing
-        line using Python. The system models four production stages:
-        graphite core insertion, wooden body assembly, eraser holder
-        installation, and eraser installation.
-      </p>
-    </section>
+<div class="container">
+  <nav>
+    <div class="logo">✏️ PENCIL<span>LAB</span></div>
+    <a href="https://github.com/albaraaodh/pencil-manufacturing-project">
+      GitHub Repository
+    </a>
+  </nav>
+</div>
 
-    <section>
-      <h2>Production Monitoring</h2>
-      <p>
-        A Tkinter-based Human Machine Interface (HMI) provides
-        START, STOP, and RESET controls. The simulation identifies
-        defective pencils and records production results.
-        InfluxDB stores production measurements, while Grafana
-        visualizes total, good, and defective pencils.
-      </p>
-    </section>
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">SRH · ADVANCED PROGRAMMING</div>
+    <h1>Smart Pencil <span class="accent">Manufacturing</span> System</h1>
+    <p>
+      A Python-powered industrial production simulation
+      with defect detection, machine controls, and
+      manufacturing data visualization.
+    </p>
+    <a class="button"
+       href="https://github.com/albaraaodh/pencil-manufacturing-project">
+       Explore Source Code
+    </a>
+  </div>
+</header>
 
-    <section>
-      <h2>Technologies</h2>
-      <p>
-        Python, Tkinter, InfluxDB, Grafana, Docker,
-        Git, and GitHub were used to develop and monitor
-        the manufacturing simulation.
-      </p>
-    </section>
+<main class="container">
 
-    <section>
-      <h2>Source Code</h2>
-      <p>
-        The project source code and setup files are available
-        in the public GitHub repository.
-        <a href="https://github.com/albaraaodh/pencil-manufacturing-project">
-          View Pencil Manufacturing Project on GitHub
-        </a>.
-      </p>
-    </section>
-  </main>
+  <div class="metrics">
+    <div class="metric">
+      <strong>04</strong><span>Production Stages</span>
+    </div>
+    <div class="metric">
+      <strong>03</strong><span>Production Counters</span>
+    </div>
+    <div class="metric">
+      <strong>100%</strong><span>Python Simulation</span>
+    </div>
+  </div>
 
-  <footer>
-    SRH Advanced Programming | Pencil Manufacturing Simulation
-  </footer>
+  <section class="card">
+    <h2>01 / Project Overview</h2>
+    <p>
+      This project simulates an automated pencil manufacturing
+      line with four sequential stages. Each pencil is checked
+      for a simulated defect, and the system records whether
+      the finished product is good or defective, including
+      the reason for failure.
+    </p>
+    <div class="stages">
+      <div class="stage"><strong>01</strong>Graphite Core</div>
+      <div class="stage"><strong>02</strong>Wooden Body</div>
+      <div class="stage"><strong>03</strong>Eraser Holder</div>
+      <div class="stage"><strong>04</strong>Eraser Installation</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>02 / Production Monitoring</h2>
+    <p>
+      A Tkinter Human-Machine Interface provides START,
+      STOP, RESET, machine status, and adjustable defect
+      probability. Production data is recorded in CSV and
+      InfluxDB, while Grafana displays total, good, and
+      defective pencil counts with automatic refresh.
+    </p>
+    <div class="screenshots">
+      <figure>
+        <img src="images/hmi.png"
+             alt="Python pencil manufacturing HMI">
+        <figcaption>Python manufacturing interface</figcaption>
+      </figure>
+      <figure>
+        <img src="images/grafana.png"
+             alt="Grafana production dashboard">
+        <figcaption>Grafana production dashboard</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>03 / Technologies</h2>
+    <p>
+      The system combines Python application development,
+      local time-series data storage, dashboard visualization,
+      and version control. Docker Compose manages the
+      InfluxDB and Grafana services locally.
+    </p>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">Tkinter</span>
+      <span class="tag">InfluxDB</span>
+      <span class="tag">Grafana</span>
+      <span class="tag">Docker</span>
+      <span class="tag">Git & GitHub</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>04 / Source Code</h2>
+    <p>
+      The public repository contains the Python manufacturing
+      simulation, database integration, Docker configuration,
+      and project website source. The project demonstrates
+      modular programming, graphical interfaces, simulated
+      quality control, and production monitoring.
+    </p>
+    <a class="button"
+       href="https://github.com/albaraaodh/pencil-manufacturing-project">
+       View Project on GitHub
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  SRH Advanced Programming · Pencil Manufacturing Project
+</footer>
+
 </body>
 </html>
