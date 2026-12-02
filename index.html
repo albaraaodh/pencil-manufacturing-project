@@ -112,6 +112,62 @@ section { margin: 38px 0; }
   color: var(--accent);
   font-size: 13px;
 }
+.code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 22px;
+}
+.code-card {
+  overflow: hidden;
+  background: #091321;
+  border: 1px solid #40556c;
+  border-radius: 12px;
+}
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 14px 10px 18px;
+  background: #1b2d43;
+  border-bottom: 1px solid #40556c;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.code-header span {
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+.copy-button {
+  border: 1px solid #40556c;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.copy-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.code-card pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 18px;
+  color: #dce9f7;
+  font: 13px/1.65 "Cascadia Code", "Consolas", monospace;
+  tab-size: 4;
+}
+.code-card code { white-space: pre; }
+.code-keyword { color: #ff9fca; }
+.code-string { color: #a9e6a3; }
+.code-function { color: #73d9ff; }
+.code-comment { color: #8396ad; }
+.code-number { color: #f7c873; }
 .screenshots {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -135,7 +191,7 @@ footer {
   border-top: 1px solid #2a4057;
 }
 @media (max-width: 650px) {
-  .metrics, .stages, .screenshots {
+  .metrics, .stages, .screenshots, .code-grid {
     grid-template-columns: 1fr;
   }
   .hero { padding: 45px 0; }
@@ -242,7 +298,83 @@ footer {
   </section>
 
   <section class="card">
-    <h2>04 / Source Code</h2>
+    <h2>04 / Code Highlights</h2>
+    <p>
+      Key parts of the simulation show the production stages,
+      quality check, local event logging, and time-series output.
+    </p>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-header">
+          <span>PYTHON · QUALITY CONTROL</span>
+          <button class="copy-button" type="button" data-copy="quality-code">Copy</button>
+        </div>
+        <pre><code id="quality-code"><span class="code-keyword">if</span> self.stage_index == <span class="code-number">0</span>:
+    probability = <span class="code-function">float</span>(self.defect_rate.get()) / <span class="code-number">100</span>
+    self.fail_stage = (
+        random.<span class="code-function">randrange</span>(<span class="code-function">len</span>(STAGES))
+        <span class="code-keyword">if</span> random.<span class="code-function">random</span>() &lt; probability
+        <span class="code-keyword">else</span> <span class="code-keyword">None</span>
+    )</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span>PYTHON · CSV LOGGING</span>
+          <button class="copy-button" type="button" data-copy="csv-code">Copy</button>
+        </div>
+        <pre><code id="csv-code">writer = csv.<span class="code-function">writer</span>(file)
+writer.<span class="code-function">writerow</span>([
+    datetime.<span class="code-function">now</span>().isoformat(timespec=<span class="code-string">"seconds"</span>),
+    self.total,
+    result,
+    reason,
+    self.total,
+    self.good,
+    self.defective
+])</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span>PYTHON · INFLUXDB</span>
+          <button class="copy-button" type="button" data-copy="influx-code">Copy</button>
+        </div>
+        <pre><code id="influx-code">point = (Point(<span class="code-string">"pencil_production"</span>)
+         .<span class="code-function">field</span>(<span class="code-string">"total"</span>, int(total))
+         .<span class="code-function">field</span>(<span class="code-string">"good"</span>, int(good))
+         .<span class="code-function">field</span>(<span class="code-string">"defective"</span>, int(defective))
+         .<span class="code-function">tag</span>(<span class="code-string">"state"</span>, state))
+
+client.write_api().<span class="code-function">write</span>(
+    bucket=<span class="code-string">"production"</span>,
+    record=point
+)</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span>DOCKER · DATA SERVICES</span>
+          <button class="copy-button" type="button" data-copy="docker-code">Copy</button>
+        </div>
+        <pre><code id="docker-code">services:
+  influxdb:
+    image: influxdb:2
+    ports:
+      - <span class="code-string">"127.0.0.1:8087:8086"</span>
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - <span class="code-string">"127.0.0.1:3001:3000"</span>
+    depends_on:
+      - influxdb</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>05 / Source Code</h2>
     <p>
       The public repository contains the Python manufacturing
       simulation, database integration, Docker configuration,
@@ -261,6 +393,21 @@ footer {
 <footer>
   SRH Advanced Programming · Pencil Manufacturing Project
 </footer>
+
+<script>
+document.querySelectorAll(".copy-button").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const code = document.getElementById(button.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(code.innerText);
+      button.textContent = "Copied";
+      setTimeout(() => { button.textContent = "Copy"; }, 1400);
+    } catch (_) {
+      button.textContent = "Select code";
+    }
+  });
+});
+</script>
 
 </body>
 </html>
